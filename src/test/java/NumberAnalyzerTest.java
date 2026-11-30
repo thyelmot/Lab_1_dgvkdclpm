@@ -13,4 +13,14 @@ class NumberAnalyzerTest {
     void ignoresNegativeNumbers() {
         assertEquals(0, NumberAnalyzer.countPositive(-5, -3));
     }
+
+    @Test
+    void countsOnlyTheFirstNumber() {
+        assertEquals(1, NumberAnalyzer.countPositive(5, 0));
+    }
+
+    @Test
+    void countsOnlyTheSecondNumber() {
+        assertEquals(1, NumberAnalyzer.countPositive(0, 3));
+    }
 }
