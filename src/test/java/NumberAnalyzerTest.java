@@ -1,14 +1,16 @@
-
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class NumberAnalyzerTest {
 
     @Test
-    void testCountPositive() {
-        NumberAnalyzer analyzer = new NumberAnalyzer();
+    void countsBothPositiveNumbers() {
+        assertEquals(2, NumberAnalyzer.countPositive(5, 3));
+    }
 
-        assertEquals(2, analyzer.countPositive(5, 3));
-        assertEquals(0, analyzer.countPositive(-5, -3));
+    @Test
+    void ignoresNegativeNumbers() {
+        assertEquals(0, NumberAnalyzer.countPositive(-5, -3));
     }
 }
